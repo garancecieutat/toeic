@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cap 800 — préparation TOEIC</title>
+<style>
+:root{--bg:#eef2fb;--card:#fff;--ink:#17224d;--line:#c9d2ee;--blue:#2f4bd8;--sun:#ffc533;--ok:#127a4b;--no:#c02d45;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#101736;--card:#1a2350;--ink:#eef1ff;--line:#35427e;--blue:#8da2ff;--ok:#5fd6a0;--no:#ff8597;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{max-width:680px;margin:auto;padding:16px}
+h1{font-size:2rem;margin:.3em 0}h2{font-size:1.25rem}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+button,input{font:inherit;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px 14px}
+button{cursor:pointer;border-bottom-width:4px}
+button:focus-visible{outline:3px solid var(--sun)}
+.go{background:var(--sun);border-color:#c99200;color:#17224d;font-weight:700}
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+.opt{display:block;width:100%;text-align:left;margin:8px 0}
+.good{border-color:var(--ok);color:var(--ok);font-weight:700}.bad{border-color:var(--no);color:var(--no)}
+.bar{height:14px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--sun)}
+.week{display:flex;gap:6px;margin:12px 0}.week span{flex:1;text-align:center;border:2px solid var(--line);border-radius:10px;padding:6px 0}.week .on{background:var(--sun);color:#17224d;border-color:#c99200}
+input{width:100%;margin:4px 0}
+summary{cursor:pointer;font-weight:700;font-size:1.15rem}h3{font-size:1rem;margin-bottom:0}
+.pass{white-space:pre-line;border-left:4px solid var(--sun);padding-left:12px;margin:12px 0}
+body{overflow-wrap:break-word}input[type=file]{max-width:100%}
+@media(max-width:599px){
+ main{padding:12px 12px calc(24px + env(safe-area-inset-bottom))}
+ nav{flex-wrap:nowrap;overflow-x:auto;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:1}
+ nav button{flex:none;padding:8px 12px}
+ h1{font-size:1.6rem}h2{font-size:1.1rem}.card{padding:12px}
+ button{min-height:46px}.go{width:100%;margin:4px 0}
+}
+@media(min-width:900px){
+ main{max-width:1040px;display:grid;grid-template-columns:200px minmax(0,720px);gap:32px;justify-content:center;align-items:start;padding:32px}
+ nav{flex-direction:column;position:sticky;top:32px}
+ nav button{text-align:left}
+}
+</style>
+</head>
+<body>
+<main>
+<nav id="nav"></nav>
+<div id="app"></div>
+</main>
+<script>
+const RAW=`Formes des mots|The manager asked for a ___ report before Friday.|detailed|detail|detailing|details|Devant un nom, on met un adjectif.
+Formes des mots|Sales have increased ___ since January.|significantly|significant|significance|signify|Un adverbe modifie le verbe.
+Formes des mots|We need your ___ before we can proceed.|approval|approve|approving|approved|Après un possessif, on met un nom.
+Formes des mots|The new software is very ___.|reliable|rely|reliably|reliance|Après be + very, un adjectif.
+Formes des mots|Please handle the glass samples ___.|carefully|careful|care|caring|Un adverbe décrit la manière de manipuler.
+Formes des mots|Ms. Lee is responsible for the ___ of new staff.|training|train|trained|trains|The ___ of : il faut un nom.
+Temps|The company ___ its new branch last year.|opened|opens|has opened|will open|Last year : prétérit.
+Temps|Mr. Ito ___ here since 2019.|has worked|works|worked|is working|Since + date : present perfect.
+Temps|By the time we arrived, the meeting ___.|had started|has started|starts|will start|Action antérieure à une autre au passé : past perfect.
+Temps|If the shipment ___ late, we will call you.|is|will be|would be|was being|Après if (futur possible) : présent.
+Temps|The invoices ___ every Monday.|are sent|send|are sending|have sending|Les factures sont envoyées : passif.
+Temps|The report must be ___ by noon.|submitted|submit|submitting|submits|Modal + be + participe passé.
+Prépositions|The office will be closed ___ Monday.|on|in|at|to|On + jour.
+Prépositions|Please reply ___ Friday at the latest.|by|until|during|since|By = échéance ; until = durée continue.
+Prépositions|The store stays open ___ 9 p.m.|until|by|in|during|L'état continue jusqu'à 21 h.
+Prépositions|Many clients called ___ the sale.|during|while|when|meanwhile|During + nom ; while + sujet et verbe.
+Prépositions|She is in charge ___ marketing.|of|for|with|to|Expression fixe : in charge of.
+Prépositions|We look forward to ___ from you.|hearing|hear|heard|be heard|To est ici une préposition : + -ing.
+Connecteurs|___ the rain, the event was a success.|Despite|Although|Even|However|Despite + nom ; although + phrase.
+Connecteurs|___ he was tired, he finished the job.|Although|Despite|Because of|During|Suivi d'un sujet et d'un verbe.
+Connecteurs|The flight was canceled ___ bad weather.|because of|because|so that|since that|Because of + groupe nominal.
+Connecteurs|Sign the form; ___, we cannot pay you.|otherwise|unless|whereas|despite|Otherwise = sinon.
+Connecteurs|You cannot enter ___ you have a badge.|unless|except|without|otherwise|Unless = à moins que.
+Connecteurs|Both the director ___ her assistant will attend.|and|or|nor|but|Both … and.
+Pronoms|Employees must bring ___ own laptops.|their|them|theirs|they|Adjectif possessif devant own.
+Pronoms|The client ___ called this morning is waiting.|who|which|whose|whom|Personne sujet : who.
+Pronoms|Mr. Diaz prepared the slides ___.|himself|his|him|he|Pronom réfléchi : lui-même.
+Pronoms|___ of the two candidates has experience.|Neither|None|No|Every|Neither of + deux, verbe singulier.
+Vocabulaire|Please ___ the attached document.|review|revise to|remind|require|Review = examiner.
+Vocabulaire|The hotel offers a ___ shuttle to the airport.|complimentary|complementary|compliant|completed|Complimentary = gratuit.
+Vocabulaire|We must ___ the deadline.|meet|reach to|join|touch|Meet a deadline = respecter un délai.
+Vocabulaire|Applicants should ___ a résumé.|submit|admit|permit|commit|Submit = remettre.
+Vocabulaire|The price is ___ to change without notice.|subject|object|likely|able|Subject to change = susceptible de changer.
+Vocabulaire|The warranty is ___ for two years.|valid|value|validity|validate|Valid = valable.
+Lecture|Memo: “The elevator will be out of service Tuesday. Use the east stairs.” What should staff do on Tuesday?|Take the stairs|Stay home|Call a technician|Use the west elevator|L'ascenseur est hors service.
+Lecture|Email: “Your order has shipped. It should arrive within three business days.” What is the purpose?|To give delivery information|To request payment|To cancel an order|To advertise a product|La commande est expédiée.
+Lecture|Notice: “Members who renew before May 1 receive a 10% discount.” How can members save money?|By renewing early|By paying in cash|By inviting a friend|By joining in June|Before May 1 = tôt.
+Lecture|Ad: “Part-time cashier wanted. Weekend availability required.” What must applicants be able to do?|Work on weekends|Work full time|Speak two languages|Drive a truck|Weekend availability = disponible le week-end.
+Lecture|Text: “I'm stuck in traffic. Could you start the meeting without me?” What does the writer ask?|To begin the meeting|To cancel the meeting|To pick him up|To move the meeting|Start without me = commencez sans moi.
+Formes des mots|The team worked very ___ on the project.|efficiently|efficient|efficiency|more efficient|Adverbe après un verbe.
+Formes des mots|Our ___ is to double production.|objective|objectively|object to|objected|Après un possessif : nom.
+Formes des mots|The museum is ___ to all visitors.|accessible|access|accessibly|accessing|Après be : adjectif.
+Formes des mots|The ___ of the bridge took two years.|construction|construct|constructive|constructed|The ___ of : nom.
+Formes des mots|We received a ___ number of applications.|considerable|considerably|consider|consideration|Adjectif devant un nom.
+Formes des mots|The CEO spoke ___ about the merger.|confidently|confident|confidence|confide|Adverbe de manière.
+Formes des mots|All ___ must register at the front desk.|participants|participate|participation|participating|Des personnes : participants.
+Formes des mots|This offer is ___ available online.|exclusively|exclusive|exclusion|exclude|Adverbe devant un adjectif.
+Formes des mots|The report provides a ___ analysis of costs.|thorough|thoroughly|thoroughness|more thoroughly|Adjectif devant le nom analysis.
+Formes des mots|Please ___ your booking by email.|confirm|confirmation|confirmed|confirming|Après please : base verbale.
+Temps|The sales team ___ a meeting right now.|is holding|holds|held|has held|Right now : présent continu.
+Temps|Our office ___ at 8 a.m. every day.|opens|is opening|open|has opened|Habitude : présent simple avec -s.
+Temps|Ms. Roy ___ the company three years ago.|joined|has joined|joins|had joined|Ago : prétérit.
+Temps|We ___ the results yet.|have not received|did not receive|are not receiving|not received|Yet : present perfect.
+Temps|The new model ___ next month.|will be launched|was launched|has launched|launching|Futur passif.
+Temps|While I ___ the report, the phone rang.|was writing|write|have written|am writing|Action en cours dans le passé.
+Temps|By next June, she ___ here for ten years.|will have worked|works|has worked|worked|By + date future : futur antérieur.
+Temps|If I ___ more time, I would attend.|had|have|will have|would have|Would dans la principale : prétérit après if.
+Temps|We suggest ___ the tickets early.|booking|to book|book|booked|Suggest + -ing.
+Temps|The manager decided ___ the meeting.|to postpone|postponing|postpone|postponed|Decide + to.
+Prépositions|The conference will be held ___ Tokyo.|in|at|on|to|In + ville.
+Prépositions|The train leaves ___ 6:15.|at|on|in|by the|At + heure.
+Prépositions|The museum was founded ___ 1998.|in|on|at|since|In + année.
+Prépositions|I have lived here ___ five years.|for|since|during|from|For + durée.
+Prépositions|The bank is closed ___ further notice.|until|by|at|to|Until further notice : jusqu'à nouvel ordre.
+Prépositions|Sales rose ___ 5 percent last quarter.|by|of|in|at|Rise by + écart.
+Prépositions|We apologize ___ the delay.|for|of|to|about to|Apologize for.
+Prépositions|The results depend ___ the weather.|on|of|from|at|Depend on.
+Prépositions|Please send the form ___ Ms. Ong.|to|at|for to|in|Send something to someone.
+Prépositions|The café is located ___ the two banks.|between|among|during|along with|Between + deux éléments.
+Connecteurs|___ the store was busy, service was fast.|Although|Despite|However|Because of|Opposition + sujet et verbe.
+Connecteurs|We will hire more staff ___ demand is rising.|because|because of|despite|during|Cause + sujet et verbe.
+Connecteurs|The room is small; ___, it is very bright.|however|although|despite|whereas of|However suit un point-virgule.
+Connecteurs|Call me ___ you land.|as soon as|as well as|as far as|as long|As soon as : dès que.
+Connecteurs|___ you need help, contact reception.|If|Unless|Whether|Despite|Condition simple.
+Connecteurs|She speaks Spanish ___ well as French.|as|so|too|more|As well as : ainsi que.
+Connecteurs|The plan is cheap ___ effective.|yet|despite|because|unless|Yet relie deux qualités opposées.
+Connecteurs|You may pay either by card ___ in cash.|or|nor|and|but|Either … or.
+Pronoms|The firm has improved ___ image.|its|it's|their|it|Possessif d'une entreprise : its.
+Pronoms|Please contact Ms. Kim or ___.|me|I|my|mine|Complément : pronom objet.
+Pronoms|This desk is ___, not yours.|mine|my|me|I|Pronom possessif.
+Pronoms|The woman ___ car is parked outside is our guest.|whose|who|which|whom|Whose : possession.
+Pronoms|The report ___ you requested is ready.|that|who|whose|what|Chose : that ou which.
+Pronoms|___ employee must wear a badge.|Each|All|Few|Many|Each + singulier.
+Pronoms|We have ___ chairs for everyone.|enough|much|every|a little|Enough + nom pluriel.
+Pronoms|There is ___ information on the site.|little|few|many|several|Information est indénombrable.
+Vocabulaire|The meeting was ___ until Thursday.|postponed|cancelled out|expired|extended out|Postpone : reporter.
+Vocabulaire|Keep your ___ as proof of purchase.|receipt|recipe|reception|revenue|Receipt : reçu.
+Vocabulaire|The company will ___ all travel expenses.|reimburse|refill|remind|renew|Reimburse : rembourser.
+Vocabulaire|Our ___ rose sharply this year.|revenue|receipt|venue|review|Revenue : chiffre d'affaires.
+Vocabulaire|The contract will ___ in May.|expire|exceed|expand|expose|Expire : prendre fin.
+Vocabulaire|Please find the invoice ___.|enclosed|included to|inside of|closed|Enclosed : ci-joint.
+Vocabulaire|We are looking for a qualified ___.|candidate|applicant form|application|vacancy|Candidate : une personne.
+Vocabulaire|The hotel is ___ located near the station.|conveniently|convenient|convenience|conveniences|Adverbe devant located.
+Vocabulaire|Please ___ from using phones.|refrain|retain|remove|refuse|Refrain from : s'abstenir.
+Vocabulaire|The factory will ___ 50 new workers.|hire|rent|lend|borrow|Hire : embaucher.
+Vocabulaire|Ask your ___ before taking leave.|supervisor|supplier|subscriber|tenant|Supervisor : responsable.
+Vocabulaire|The goods are currently out of ___.|stock|store|shelf|supply of|Out of stock : en rupture.
+Lecture|Notice: “The cafeteria will close at 2 p.m. today for cleaning.” Why will it close early?|For cleaning|For a party|For repairs to the roof|For a holiday|La raison suit for.
+Lecture|Email: “Could you send me the sales figures by noon? I need them for my presentation.” Why are the figures needed?|For a presentation|For an audit|For a customer|For a tax form|I need them for my presentation.
+Lecture|Ad: “Buy two shirts and get a third one free. Offer ends Sunday.” How can customers get a free shirt?|By buying two shirts|By coming on Monday|By joining a club|By paying online|Buy two, get one.
+Lecture|Memo: “Starting in July, staff may work from home two days a week.” What is changing?|A work policy|A salary|An office address|A holiday date|Le télétravail est une règle de travail.
+Lecture|Message: “My flight is delayed. I will not arrive before 8. Please start dinner without me.” What is the problem?|A late flight|A lost bag|A closed restaurant|A wrong address|Delayed = retardé.
+Lecture|Letter: “We are pleased to offer you the position of accountant.” What is the letter about?|A job offer|A complaint|A bank loan|A resignation|Offer you the position.`;
+const Q=RAW.split('\n').map((l,i)=>{const[c,s,a,b,d,e,x]=l.split('|');return{id:'q'+i,c,s,a,o:[a,b,d,e],x}});
+const SETS=[
+['Partie 6',`To: All staff
+Starting Monday, the main entrance will be closed for repairs. The work is ___(1) to last two weeks. During this time, please use the side door. ___(2). We apologize for any ___(3) this may cause and thank you for your ___(4).`,[
+['(1)','expected','expecting','expect','expectation','Be expected to : être prévu.'],
+['(2)','Your badge will open it as usual','The repairs were finished last year','Lunch is served at noon','We are hiring two engineers','La phrase doit parler de la porte latérale.'],
+['(3)','inconvenience','inconvenient','inconveniently','inconvenienced','Any + nom.'],
+['(4)','cooperation','cooperate','cooperative','cooperatively','Après your : nom.']]],
+['Partie 6',`Dear Mr. Novak,
+Thank you for your order. ___(1), the desk you chose is temporarily out of stock. We ___(2) a new delivery on May 3. ___(3). If you prefer not to wait, we will ___(4) your payment.`,[
+['(1)','Unfortunately','Similarly','For example','Likewise','Une mauvaise nouvelle.'],
+['(2)','expect','expected','were expecting','have been expected','La livraison est à venir : présent.'],
+['(3)','Your desk will be shipped that same week','Our store sells only food','You were not charged last year','The meeting has been moved','Suite logique de la date de livraison.'],
+['(4)','refund','fund','found','return back','Refund : rembourser.']]],
+['Partie 7',`GREENWAY GYM
+Join before January 31 and pay no registration fee. Monthly membership: €35. Students pay €25 with a valid card. Classes are included, but personal training costs extra.`,[
+['What is offered until January 31?','Free registration','A free month','Free personal training','A free student card','No registration fee.'],
+['How much does a student with a card pay per month?','€25','€35','€10','€60','Tarif étudiant.'],
+['What is NOT included in the membership?','Personal training','Classes','Gym access','Group lessons','Costs extra.']]],
+['Partie 7',`Email 1. From: Sara Lind
+I booked room B for Thursday at 10 for eight people. Now twelve will attend. Is a larger room available?
+Email 2. From: Office services
+Room A holds 15 people but is taken until 11 on Thursday. You may have it from 11. Room C is free at 10 but holds only 10.`,[
+['Why does Ms. Lind write?','More people will attend','She wants to cancel','Room B is closed','She needs a projector','Huit puis douze personnes.'],
+['Which room can hold the group?','Room A','Room B','Room C','None of them','A accueille 15 personnes.'],
+['What must Ms. Lind do to use that room?','Start an hour later','Invite fewer people','Meet on Friday','Pay a fee','Libre à partir de 11 h au lieu de 10 h.']]],
+['Listening : conversations',`W: Hi Tom, have you sent the brochures to the printer?
+M: Not yet. The designer is still changing the cover.
+W: We need them for the trade fair on Friday.
+M: I know. I will send the file this afternoon.`,[
+['What are they discussing?','Printing brochures','Hiring a designer','Booking a flight','Repairing a printer','Brochures, printer.'],
+['Why is there a delay?','The cover is being changed','The printer is closed','The fair was canceled','A file was lost','The designer is still changing it.'],
+['What will the man do this afternoon?','Send a file','Visit the fair','Call a client','Design a cover','I will send the file.']]],
+['Listening : conversations',`M: Good morning. I have a reservation under the name Parker.
+W: I am sorry, sir, your room will not be ready until two.
+M: Could I leave my suitcase here? I have a meeting nearby.
+W: Of course. We will keep it behind the desk.`,[
+['Where is the conversation?','At a hotel','At an airport','At a restaurant','At a bank','Reservation, room.'],
+['What is the problem?','The room is not ready','The reservation is missing','The suitcase is lost','The meeting is late','Not until two.'],
+['What does the man ask to do?','Leave his luggage','Change rooms','Pay later','Cancel his stay','Leave my suitcase.']]],
+['Listening : annonces',`Attention passengers. The 4:15 train to Lyon will now leave from platform 7 instead of platform 3. The departure time has not changed. A café car is at the front of the train.`,[
+['What has changed?','The platform','The time','The destination','The ticket price','Platform 7 instead of 3.'],
+['Where is the café car?','At the front','At the back','On platform 3','In the station','At the front of the train.']]],
+['Listening : annonces',`Hello, this is Dana from Bright Dental. I am calling to move your appointment on Wednesday, because the doctor will be away. We can see you Thursday at nine. Please call us back to confirm.`,[
+['Why is the speaker calling?','To reschedule a visit','To sell a product','To request payment','To offer a job','Move your appointment.'],
+['What should the listener do?','Call back','Send an email','Come on Wednesday','Bring a document','Please call us back.']]]];
+const P2=`Where is the meeting room?|On the second floor.|At three o'clock.|Yes, I met him.
+When will the report be ready?|By Friday morning.|In the blue folder.|Mr. Chen wrote it.
+Who is in charge of the budget?|Ms. Alvarez is.|About five thousand.|Next to the bank.
+Why was the flight delayed?|Because of the fog.|At gate twelve.|A window seat, please.
+How often do you visit the factory?|Twice a month.|By car.|For two hours.
+Would you like some coffee?|No, thank you, I just had some.|It is a copy machine.|He likes his job.
+Have you seen my keys?|Check the front desk.|I see what you mean.|A key decision.
+Should we take a taxi or the bus?|The bus is cheaper.|Yes, we should.|I took it yesterday.
+The printer is not working again.|I will call the technician.|He works very hard.|Twenty copies.
+You are coming to the dinner, aren't you?|Yes, I will be there.|It was delicious.|At a new restaurant.`.split('\n');
+let n=0;
+const add=o=>Q.push({id:'p'+n++,...o});
+SETS.forEach(([c,t,l])=>l.forEach(([s,a,b,d,e,x])=>add({c,s,a,o:[a,b,d,e],x,ctx:t,audio:c[0]==='L'&&c[1]==='i'})));
+P2.forEach(l=>{const[t,a,b,d]=l.split('|');add({c:'Listening : questions-réponses',s:'Choisis la meilleure réponse.',a,o:[a,b,d],x:'',ctx:t,audio:true,p2:true})});
+const hush=()=>window.speechSynthesis&&speechSynthesis.cancel();
+function speak(text,rate){
+ hush();text.split('\n').forEach(l=>{const u=new SpeechSynthesisUtterance(l.replace(/^[MW]: /,''));u.lang=Math.random()<.5?'en-US':'en-GB';u.pitch=l[0]==='M'?.7:1.15;u.rate=rate;speechSynthesis.speak(u)});
+}
+Q.forEach(q=>{if(q.c==='Lecture'){q.c='Partie 7';q.notimer=1}});
+const MORE=[
+['Partie 6',`NOTICE
+Our library will ___(1) new hours from June 1. It will open ___(2) 9 a.m. to 8 p.m. ___(3). Members can still return books at ___(4) time using the outside box.`,[
+['(1)','adopt','adopting','adopted','adoption','Will + base verbale.'],
+['(2)','from','since','at','for','From … to.'],
+['(3)','On Sundays, it will remain closed','The books were written in 1990','Our chef has resigned','Flights may be delayed','La phrase complète les horaires.'],
+['(4)','any','many','few','all of','At any time : à tout moment.']]],
+['Partie 7',`Chat
+Leo (9:02): The client moved our demo to 2 p.m. today.
+Mia (9:03): I have training until 3.
+Leo (9:05): Can Sam present instead?
+Mia (9:06): He knows the product well. I will send him my slides.`,[
+['Why can Mia not attend?','She has training','She is on holiday','She is ill','She has another client','Training until 3.'],
+['What will Mia send?','Her slides','A contract','An invoice','A product sample','I will send him my slides.'],
+['Who will probably present?','Sam','Mia','Leo','The client','Leo propose Sam, Mia accepte.']]],
+['Partie 7',`Northwind Foods announced that it will open a distribution center in Lille next spring. The site will create about 80 jobs. The company said the location was chosen for its road links to Belgium and the United Kingdom. Hiring will begin in January.`,[
+['What is the article about?','A new facility','A company closing','A new food product','A road project','Ouverture d’un centre.'],
+['Why was Lille chosen?','For its transport links','For low rents','For its university','For its climate','Road links.'],
+['When will recruitment start?','In January','Next spring','Next summer','It has ended','Hiring will begin in January.']]],
+['Listening : conversations',`W: Did you book the caterer for the retirement party?
+M: I did, but they can only serve thirty people.
+W: We have forty-five guests now.
+M: Then I will call another company this morning.`,[
+['What event is being planned?','A retirement party','A wedding','A product launch','A job fair','Retirement party.'],
+['What is the problem?','The caterer is too small','The room is taken','The date changed','The cost is missing','Trente couverts pour 45 invités.'],
+['What will the man do?','Contact another company','Cancel the party','Invite fewer people','Cook himself','I will call another company.']]],
+['Listening : annonces',`Welcome to the annual sales conference. Before we begin, please note that lunch will be served in the garden room. The afternoon workshop has moved to room 5. Presentation slides will be emailed tomorrow.`,[
+['Where will lunch be served?','In the garden room','In room 5','In the lobby','Outside the hotel','Garden room.'],
+['What will happen tomorrow?','Slides will be sent','A workshop will start','Lunch will be free','The conference will open','Emailed tomorrow.']]]];
+let m=0;
+MORE.forEach(([c,t,l])=>l.forEach(([s,a,b,d,e,x])=>Q.push({id:'r'+m++,c,s,a,o:[a,b,d,e],x,ctx:t,audio:c.startsWith('Listening')})));
+const GROUPS=[['Listening',['Listening : questions-réponses','Listening : conversations','Listening : annonces']],['Reading, partie 5',['Formes des mots','Temps','Pronoms','Prépositions','Connecteurs','Vocabulaire']],['Reading, parties 6 et 7',['Partie 6','Partie 7']]];
+const CATS=GROUPS.flatMap(g=>g[1]);
+const VOC=`Bureau|deadline:date limite,schedule:planning,attend:assister à,postpone:reporter,agenda:ordre du jour,minutes:compte rendu,colleague:collègue,supplies:fournitures,branch:agence,headquarters:siège,task:tâche,achieve:atteindre
+Recrutement|applicant:candidat,hire:embaucher,resign:démissionner,retire:prendre sa retraite,wage:salaire horaire,benefits:avantages,skill:compétence,opening:poste à pourvoir,training:formation,promote:promouvoir,employee:employé,reference:recommandation
+Finance|invoice:facture,refund:remboursement,fee:frais,budget:budget,revenue:chiffre d’affaires,expense:dépense,loan:prêt,account:compte,owe:devoir de l’argent,discount:remise,quote:devis,profit:bénéfice
+Commerce|purchase:achat,shipment:expédition,delivery:livraison,warranty:garantie,retailer:détaillant,supplier:fournisseur,customer:client,available:disponible,order:commande,receipt:reçu,stock:stock,goods:marchandises
+Voyages|departure:départ,arrival:arrivée,boarding:embarquement,luggage:bagages,delay:retard,fare:tarif,itinerary:itinéraire,accommodation:hébergement,aisle:allée,venue:lieu d’un événement,commute:trajet quotidien,round trip:aller-retour`.split('\n').flatMap(l=>{const[t,w]=l.split('|');return w.split(',').map(x=>{const[en,fr]=x.split(':');return{t,en,fr,id:'v:'+en}})});
+function record(q,ok){
+ const p=S.q[q.id]||{box:0,n:0,ok:0};p.n++;if(ok){p.ok++;p.box++}else{p.box=0;p.w=1}
+ p.due=day(ok?[1,3,7,14,30][Math.min(p.box,4)]:1);p.t=Date.now();S.q[q.id]=p;
+ S.days[day()]=(S.days[day()]||0)+(ok?10:2);save();
+}
+function vocab(){
+ const r=v=>!S.q[v.id]?1:S.q[v.id].due<=day()?0:2,l=mix(VOC).sort((a,b)=>r(a)-r(b)).slice(0,10);
+ const card=i=>{
+  if(i>=l.length){$('app').innerHTML='<h1>10 mots revus</h1><button class="go" id="again">Encore 10 mots</button>';$('again').onclick=vocab;sync();return}
+  const v=l[i];$('app').innerHTML=`<p>Vocabulaire : ${v.t}, ${i+1} / 10</p><div class="card"><h1>${v.en}</h1><div id="fb"><button class="go" id="see">Voir la traduction</button></div></div>`;
+  $('see').onclick=()=>{$('fb').innerHTML=`<h2>${v.fr}</h2><button class="go" id="y">Je savais</button> <button id="no">À revoir</button>`;$('y').onclick=()=>{record(v,true);card(i+1)};$('no').onclick=()=>{record(v,false);card(i+1)}};
+ };card(0);
+}
+function mock(){
+ $('app').innerHTML='<h1>Mini TOEIC blanc</h1><p>30 questions en 20 minutes, sans correction avant la fin. N’écoute chaque audio qu’une fois.</p><button class="go" id="start">Commencer</button>';
+ $('start').onclick=()=>{
+  const sets=(c,n)=>mix([...new Set(Q.filter(q=>q.c===c&&q.ctx).map(q=>q.ctx))]).slice(0,n).flatMap(t=>Q.filter(q=>q.ctx===t));
+  const list=[...mix(Q.filter(q=>q.p2)).slice(0,5),...sets(CATS[1],1),...sets(CATS[2],1),...mix(Q.filter(q=>GROUPS[1][1].includes(q.c))).slice(0,10),...sets('Partie 6',1),...sets('Partie 7',2)].slice(0,30);
+  const ans=[],end=Date.now()+12e5;let i=0;
+  const finish=()=>{clearInterval(timer);hush();list.forEach((q,k)=>record(q,ans[k]===q.a));
+   const sc=f=>{const l=list.map((q,k)=>[q,ans[k]]).filter(([q])=>f(q));return l.filter(([q,a])=>a===q.a).length+' / '+l.length};
+   $('app').innerHTML=`<h1>${sc(()=>true)}</h1><p>Listening : ${sc(q=>q.c.startsWith('Listening'))}. Reading : ${sc(q=>!q.c.startsWith('Listening'))}.</p><p>Ce résultat n’est pas un score TOEIC.</p>`+list.map((q,k)=>ans[k]===q.a?'':`<div class="card"><div class="pass">${q.ctx||''}</div><p><b>${q.s}</b></p><p class="bad">Ta réponse : ${ans[k]||'aucune'}</p><p class="good">${q.a}</p><p>${q.x}</p></div>`).join('');sync()};
+  const ask=()=>{if(i>=list.length)return finish();hush();
+   const q=list[i],o=mix(q.o),L='ABCD',tts=q.audio&&window.speechSynthesis,script=q.p2?q.ctx+'\n'+o.map((t,k)=>L[k]+'. '+t).join('\n'):q.ctx;
+   $('app').innerHTML=`<p>Question ${i+1} / ${list.length}. <span id="time"></span></p><div class="card">${tts?'<button id="play">▶ Écouter</button>':`<div class="pass">${script||''}</div>`}<h2>${q.s}</h2>${o.map((t,k)=>`<button class="opt">${tts&&q.p2?L[k]:t}</button>`).join('')}</div>`;
+   if(tts)$('play').onclick=()=>speak(script,1);
+   document.querySelectorAll('.opt').forEach((b,k)=>b.onclick=()=>{ans[i]=o[k];i++;ask()});tick()};
+  const tick=()=>{const s=Math.max(0,Math.round((end-Date.now())/1000));if(!s)return finish();if($('time'))$('time').textContent=Math.floor(s/60)+' min '+s%60+' s restantes'};
+  clearInterval(timer);timer=setInterval(tick,1000);ask();
+ };
+}
+const COURS=[
+['Listening : la méthode','Anticipe avant d’écouter.',['Lis les questions avant l’audio','Repère qui parle, où et pourquoi','La réponse reformule souvent l’audio'],['Audio : move your appointment. Réponse : reschedule.'],'Choisir une réponse qui contient un mot au son proche.'],
+['Partie 5 : la méthode','Identifie le type de question avant de traduire.',['Choix d’une même famille : grammaire','Choix de mots différents : vocabulaire, lis toute la phrase','Plus de 30 secondes : réponds et passe'],['decide / decision / decisive : regarde la place du mot'],'Traduire toute la phrase quand les deux mots voisins suffisent.'],
+['Les formes des mots','La place du trou indique la nature du mot.',['Article ou possessif + ___ : nom','___ + nom : adjectif','Verbe + ___ ou ___ + adjectif : adverbe','Noms : -tion, -ment, -ness, -ity. Adjectifs : -ive, -ful, -able, -al'],['a quick decision (adjectif)','He decided quickly. (adverbe)'],'friendly, costly et timely finissent par -ly mais sont des adjectifs.'],
+['Les temps','Cherche le marqueur de temps.',['every day, usually : présent simple','now, currently : présent continu','yesterday, last, ago : prétérit','since, for, yet, already : souvent present perfect','by the time + passé : past perfect','by + date future : futur antérieur'],['She has worked here since 2020.','She worked there in 2018.'],'Pas de will après when, if, as soon as : When he arrives, we will start.'],
+['Actif et passif','Le sujet fait-il l’action ou la subit-il ?',['Passif : be + participe passé','Modal : must be + participe passé','Un complément d’objet après le trou indique souvent l’actif'],['We sent the invoice.','The invoice was sent yesterday.'],'happen, occur, arrive n’ont pas de passif.'],
+['Gérondif ou infinitif','C’est le premier verbe qui décide.',['+ -ing : enjoy, avoid, suggest, consider, finish','+ to : decide, plan, hope, agree, offer','Après une préposition : -ing'],['We avoid printing.','They plan to expand.','Before leaving, lock the door.'],'Dans look forward to, to est une préposition : + -ing.'],
+['Les conditionnels','Les deux moitiés de la phrase vont ensemble.',['If + présent, will + base','If + prétérit, would + base','If + past perfect, would have + participe passé'],['If it rains, we will stay.','If I knew, I would tell you.','If we had left earlier, we would have arrived.'],'Une inversion remplace parfois if : Should you have questions, call us.'],
+['Les prépositions','Apprends-les par bloc.',['at + heure, on + jour, in + mois ou année','by : échéance. until : continuité','for + durée, since + point de départ, during + nom','Blocs : in charge of, depend on, apologize for, interested in'],['Submit it by Friday.','Wait until Friday.'],'during ne s’emploie pas avec un nombre : for two hours.'],
+['Les connecteurs','Regarde ce qui suit le trou.',['+ nom : despite, during, because of, due to','+ sujet et verbe : although, while, because, unless','Entre deux phrases : however, therefore, moreover'],['Despite the cost, we agreed.','Although it was costly, we agreed.'],'unless contient déjà une négation.'],
+['Pronoms et relatifs','Trouve la fonction du mot manquant.',['Sujet : he, they. Complément : him, them','Devant un nom : his, their. Seul : his, theirs','who : personne. which : chose. whose : possession','each, every + singulier. both, few, many + pluriel'],['The man who called is here.','She did it herself.'],'its est un possessif. it’s veut dire it is.'],
+['Partie 6 : textes à trous','Le contexte dépasse parfois la phrase.',['Lis le texte dans l’ordre','Vérifie les dates pour choisir le temps','Pour la phrase à insérer, repère les pronoms et les connecteurs'],['The event was a success. Therefore, we will repeat it.'],'Répondre en lisant seulement la phrase du trou.'],
+['Partie 7 : compréhension','Cherche l’information, ne traduis pas tout.',['Lis le type de document et le titre','Lis la question, puis repère la zone utile','Textes multiples : croise les informations'],['Texte : the fee is waived. Réponse : it is free.'],'Choisir une réponse parce qu’elle reprend les mots du texte.']];
+const TIPS=[
+['Gestion du temps',['Environ 10 min pour la partie 5, 8 min pour la 6, 54 min pour la 7','Ne reste pas bloqué : marque une réponse et avance','Réponds à tout, il n’y a pas de pénalité']],
+['Listening',['Partie 1 : attention aux sons proches','Partie 2 : écoute bien le premier mot (who, when, where)','Parties 3 et 4 : lis les questions avant l’audio','Une question ratée est passée : concentre-toi sur la suivante','Écoute des accents américain, britannique, canadien et australien']],
+['Vocabulaire',['Note les mots en expressions : meet a deadline','10 nouveaux mots par jour, revus le lendemain','Thèmes fréquents : bureau, voyages, achats, recrutement, finance']],
+['Routine vers 800',['Une ou deux séries par jour ici','15 à 30 minutes d’écoute en anglais','Note pourquoi tu t’es trompé, pas seulement la bonne réponse','Un test officiel chronométré toutes les 3 ou 4 semaines']],
+['Jour de l’examen',['Dors bien la veille','Vérifie ta convocation et ta pièce d’identité','Reporte tes réponses au fur et à mesure si la feuille est sur papier']]];
+const KEY='cap800',CFG='cap800gh',GOAL=100;
+let S={days:{},q:{}},msg='';
+try{S=JSON.parse(localStorage.getItem(KEY))||S}catch(e){}
+const cfg=()=>{try{return JSON.parse(localStorage.getItem(CFG))||{}}catch(e){return{}}};
+const $=id=>document.getElementById(id);
+const day=(n=0)=>{const d=new Date();d.setDate(d.getDate()+n);return d.toLocaleDateString('sv')};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+function merge(r){for(const d in r.days||{})S.days[d]=Math.max(S.days[d]||0,r.days[d]);for(const k in r.q||{})if(!S.q[k]||r.q[k].t>S.q[k].t)S.q[k]=r.q[k];save()}
+let busy=Promise.resolve();
+const sync=()=>busy=busy.then(doSync);
+async function doSync(){
+ const c=cfg();if(!c.token)return;
+ const url=`https://api.github.com/repos/${c.repo}/contents/progression.json`,h={Authorization:'Bearer '+c.token,Accept:'application/vnd.github+json'};
+ try{
+  let r=await fetch(url,{headers:h,cache:'no-store'}),sha;
+  if(r.ok){const j=await r.json();sha=j.sha;merge(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\n/g,'')),x=>x.charCodeAt(0)))))}
+  else if(r.status!==404)throw r.status;
+  r=await fetch(url,{method:'PUT',headers:h,body:JSON.stringify({message:'Progression '+day(),sha,content:btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(S))))})});
+  if(!r.ok)throw r.status;
+  msg='Progression synchronisée.';
+ }catch(e){msg='Synchronisation impossible ('+(e.message||e)+'). Vérifie le dépôt, le jeton et la connexion. Ta progression reste dans ce navigateur.'}
+ if($('msg'))$('msg').textContent=msg;
+}
+function streak(){let n=0,i=(S.days[day()]||0)>=GOAL?0:-1;while((S.days[day(i)]||0)>=GOAL){n++;i--}return n}
+const mix=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+const due=()=>Q.filter(q=>{const p=S.q[q.id];return p&&p.w&&p.box<3&&p.due<=day()});
+let timer;
+function show(v){clearInterval(timer);hush();({home,mock,vocab,cours,tips,stats,reglages})[v]()}
+function home(){
+ const x=S.days[day()]||0,cats=CATS;
+ let w='';for(let i=-6;i<=0;i++)w+=`<span class="${(S.days[day(i)]||0)>=GOAL?'on':''}">${'DLMMJVS'[new Date(day(i)+'T12:00').getDay()]}</span>`;
+ $('app').innerHTML=`<h1>🔥 ${streak()} jour${streak()>1?'s':''} de série</h1><div class="week">${w}</div>
+ <p>Objectif du jour : ${x} / ${GOAL} XP</p><div class="bar"><i style="width:${Math.min(100,x/GOAL*100)}%"></i></div>
+ <p><button class="go opt" id="go">Lancer une série de 10 questions</button><button class="opt" id="rev">Revoir mes erreurs (${due().length})</button><button class="opt" id="test">Test de départ (environ 22 questions)</button></p>
+ <h2>Travailler un point précis</h2>${GROUPS.map(([g,l])=>`<h3>${g}</h3>`+l.map(c=>`<button data-c="${c}">${c.replace('Listening : ','')}</button> `).join('')).join('')}<p id="msg">${msg}</p>`;
+ const rank=q=>!S.q[q.id]?0:S.q[q.id].due<=day()?1:2;
+ const pick=l=>mix(l).sort((a,b)=>rank(a)-rank(b)).slice(0,10).sort((a,b)=>(a.ctx||'').localeCompare(b.ctx||''));
+ $('go').onclick=()=>run(pick(Q));
+ $('rev').onclick=()=>due().length?run(mix(due()).slice(0,10)):$('msg').textContent='Aucune erreur à revoir aujourd’hui.';
+ $('test').onclick=()=>run(cats.flatMap(c=>mix(Q.filter(q=>q.c===c)).slice(0,2)));
+ document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>run(pick(Q.filter(q=>q.c===b.dataset.c))));
+}
+function run(list,i=0,score=0){
+ clearInterval(timer);hush();
+ if(i>=list.length){$('app').innerHTML=`<h1>${score} / ${list.length}</h1><p>Série terminée.</p><button class="go" id="back">Retour à l’accueil</button><p id="msg"></p>`;$('back').onclick=()=>show('home');sync();return}
+ const q=list[i],o=mix(q.o);
+ const tts=q.audio&&!!window.speechSynthesis,L='ABCD';
+ const script=q.p2?q.ctx+'\n'+o.map((t,k)=>L[k]+'. '+t).join('\n'):q.ctx;
+ const pass=t=>`<div class="pass">${t}</div>`;
+ $('app').innerHTML=`<p>Question ${i+1} / ${list.length}, ${q.c}. <span id="time"></span></p><div class="card">${tts?'<button id="play">▶ Écouter</button> <button id="slow">Plus lentement</button>':q.ctx?pass(script):''}<h2>${q.s}</h2>${o.map((t,k)=>`<button class="opt">${tts&&q.p2?L[k]:t}</button>`).join('')}<div id="fb"></div></div>`;
+ if(tts){$('play').onclick=()=>speak(script,1);$('slow').onclick=()=>speak(script,.75)}
+ let s=0;if(!q.ctx&&!q.notimer)timer=setInterval(()=>{s++;$('time').textContent=s+' s (repère : 20 s)'},1000);
+ const bs=[...document.querySelectorAll('.opt')];
+ bs.forEach((b,k)=>b.onclick=()=>{
+  clearInterval(timer);const ok=o[k]===q.a;record(q,ok);
+  bs.forEach((x,j)=>{x.disabled=true;if(o[j]===q.a)x.className='opt good'});if(!ok)b.className='opt bad';
+  $('fb').innerHTML=`<p><b>${ok?'Bonne réponse.':'Raté.'}</b> ${q.x}</p>${tts?pass(script):''}<button class="go" id="next">Continuer</button>`;
+  $('next').onclick=()=>run(list,i+1,score+ok);
+ });
+}
+const li=a=>'<ul>'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>';
+function cours(){$('app').innerHTML='<h1>Cours</h1>'+COURS.map(([t,i,r,e,p])=>`<details class="card"><summary>${t}</summary><p>${i}</p><h3>La règle</h3>${li(r)}<h3>Exemples</h3>${li(e)}<h3>Piège</h3><p>${p}</p></details>`).join('')}
+function tips(){$('app').innerHTML='<h1>Conseils</h1>'+TIPS.map(([t,a])=>`<div class="card"><h2>${t}</h2>${li(a)}</div>`).join('')}
+function stats(){
+ $('app').innerHTML='<h1>Mes résultats</h1>'+CATS.map(c=>{let n=0,k=0;Q.filter(q=>q.c===c).forEach(q=>{const p=S.q[q.id];if(p){n+=p.n;k+=p.ok}});const r=n?Math.round(k/n*100):0;return`<p>${c} : ${n?r+' % sur '+n+' réponses':'pas encore travaillé'}</p><div class="bar"><i style="width:${r}%"></i></div>`}).join('');
+}
+function reglages(){
+ $('app').innerHTML=`<h1>Sauvegarde</h1><div class="card"><h2>Synchroniser avec GitHub</h2><input id="repo" placeholder="pseudo/toeic-progression"><input id="tok" type="password" placeholder="Jeton d’accès"><button class="go" id="con">Enregistrer et synchroniser</button> <button id="off">Déconnecter</button><p id="msg">${msg}</p></div>
+ <div class="card"><h2>Fichier de secours</h2><button id="exp">Exporter</button><p>Importer : <input type="file" id="imp" accept=".json"></p></div>`;
+ $('repo').value=cfg().repo||'';
+ $('con').onclick=()=>{localStorage.setItem(CFG,JSON.stringify({repo:$('repo').value.trim(),token:$('tok').value.trim()||cfg().token}));$('msg').textContent='Synchronisation en cours…';sync()};
+ $('off').onclick=()=>{localStorage.removeItem(CFG);$('repo').value='';$('msg').textContent='Jeton supprimé de ce navigateur.'};
+ $('exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='progression.json';a.click()};
+ $('imp').onchange=async e=>{try{merge(JSON.parse(await e.target.files[0].text()));$('msg').textContent='Progression importée.';sync()}catch(x){$('msg').textContent='Ce fichier n’est pas une sauvegarde valide.'}};
+}
+[['home','Accueil'],['mock','TOEIC blanc'],['vocab','Vocabulaire'],['cours','Cours'],['tips','Conseils'],['stats','Résultats'],['reglages','Sauvegarde']].forEach(([v,t])=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>show(v);$('nav').append(b)});
+show('home');sync().then(()=>{if($('go'))home()});
+</script>
+</body>
+</html>
